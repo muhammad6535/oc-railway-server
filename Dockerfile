@@ -1,3 +1,11 @@
-FROM ghcr.io/anomalyco/opencode
+FROM node:20-slim
 
-CMD sh -c "opencode web --hostname 0.0.0.0 --port ${PORT:-4096}"
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN npm install -g opencode-ai
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+EXPOSE $PORT
+
+ENTRYPOINT ["/entrypoint.sh"]
